@@ -92,9 +92,9 @@ normalize_output() {
 # ======================================
 # Run all testcases
 # ======================================
-rm -rf $HELLO_WORLD_DIR/bin
 for testcase in $(ls "$TESTCASE_DIR"/*.cs | sort -V)
 do
+    rm -rf $HELLO_WORLD_DIR/bin
     FILE_NAME=$(basename "$testcase")
     TEST_COUNTER=$((TEST_COUNTER + 1))
 
@@ -179,7 +179,6 @@ do
     # ======================================
     # Normalize Outputs
     # ======================================
-    rm -rf $HELLO_WORLD_DIR/bin
     EXPECTED=$(normalize_output "$EXPECTED_RAW")
 
     ACTUAL=$(normalize_output "$ACTUAL_RAW")
